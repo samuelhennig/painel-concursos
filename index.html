@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel Estratégico de Estudos • TJSP · DPDF · SEFAZ-DF</title>
+  <title>Ciclo Contínuo OAB • 7 Sessões (140q/volta)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261124b" />
+  <link rel="stylesheet" href="styles.css?v=20261208" />
 </head>
 <body>
   <div class="app-shell">
@@ -16,21 +16,26 @@
       <div class="topbar-brand">
         <div class="brand-logo" aria-hidden="true">⚖️</div>
         <div>
-          <h1 class="brand-title">Painel Estratégico de Preparação</h1>
-          <p class="brand-subtitle">TJSP Oficial · DPDF Analista Direito · SEFAZ-DF Auditor · Núcleo Distrital</p>
+          <h1 class="brand-title">Ciclo Contínuo OAB • 1ª Fase</h1>
+          <p class="brand-subtitle">7 Sessões (140 questões/volta · 1h30/sessão) · Fila contínua até 10/01/2027</p>
         </div>
       </div>
 
-      <!-- Integrated Study Timer & Active Block Pill -->
+      <!-- Integrated Study Timer (1h30 / 1h10 TEC / 20m Lei Seca) -->
       <div class="topbar-center">
         <div class="pomodoro-widget" id="pomodoroWidget">
           <div class="pomodoro-info">
-            <span class="pomodoro-label" id="pomodoroBlockLabel">Bloco 02 • Proc. Civil</span>
-            <span class="pomodoro-display" id="pomodoroDisplay">50:00</span>
+            <span class="pomodoro-label" id="pomodoroBlockLabel">Sessão 01 • Ciclo OAB (20q)</span>
+            <span class="pomodoro-display" id="pomodoroDisplay">90:00</span>
+          </div>
+          <div class="timer-presets" title="Selecionar tempo do bloco">
+            <button type="button" class="timer-preset-btn active" data-mins="90" onclick="setTimerPreset(90, this)">1h30</button>
+            <button type="button" class="timer-preset-btn" data-mins="70" onclick="setTimerPreset(70, this)">1h10 TEC</button>
+            <button type="button" class="timer-preset-btn" data-mins="20" onclick="setTimerPreset(20, this)">20m Lei</button>
           </div>
           <div class="pomodoro-actions">
-            <button type="button" class="btn-icon" id="btnTimerToggle" title="Iniciar / Pausar Bloco de 50 min">▶</button>
-            <button type="button" class="btn-icon" id="btnTimerReset" title="Reiniciar 50 min">↺</button>
+            <button type="button" class="btn-icon" id="btnTimerToggle" title="Iniciar / Pausar">▶</button>
+            <button type="button" class="btn-icon" id="btnTimerReset" title="Reiniciar cronômetro">↺</button>
           </div>
         </div>
       </div>
@@ -48,7 +53,7 @@
           ⬆ Importar
           <input type="file" id="inputImportBackup" accept=".json" hidden />
         </label>
-        <button type="button" class="btn btn-ghost btn-sm text-danger" id="btnResetState" title="Restaurar estado inicial da planilha">
+        <button type="button" class="btn btn-ghost btn-sm text-danger" id="btnResetState" title="Restaurar estado inicial">
           ⟲ Resetar
         </button>
         <button type="button" class="btn-icon theme-toggle" id="btnThemeToggle" title="Alternar tema claro/escuro">
@@ -60,93 +65,14 @@
       </div>
     </header>
 
-    <!-- Primary Navigation Tabs with Easy Mouse Scroll & Chevrons -->
-    <div class="nav-container-wrapper">
-      <button type="button" class="nav-scroll-btn nav-scroll-left" id="btnNavScrollLeft" aria-label="Rolar abas para a esquerda" title="Rolar abas para a esquerda">‹</button>
-      <nav class="main-nav" id="mainNav" aria-label="Navegação Principal">
-        <button type="button" class="nav-tab active" data-tab="diario">
-          <span class="nav-tab-icon">📅</span>
-          <span>Diário de Estudos</span>
-          <span class="nav-badge" id="navBadgeDiario">0/2</span>
-        </button>
-        <button type="button" class="nav-tab" data-tab="ciclo">
-          <span class="nav-tab-icon">🔄</span>
-          <span>Ciclo OAB (30q/dia)</span>
-          <span class="nav-badge" id="navBadgeCiclo">0/10</span>
-        </button>
-        <button type="button" class="nav-tab" data-tab="lista">
-          <span class="nav-tab-icon">✅</span>
-          <span>Lista Única (5 Etapas)</span>
-          <span class="nav-badge" id="navBadgeLista">298</span>
-        </button>
-        <button type="button" class="nav-tab" data-tab="editais">
-          <span class="nav-tab-icon">📜</span>
-          <span>Editais Verticalizados</span>
-          <span class="nav-badge" id="navBadgeEditais">689</span>
-        </button>
-        <button type="button" class="nav-tab" data-tab="materias">
-          <span class="nav-tab-icon">📚</span>
-          <span>Progresso por Matéria</span>
-          <span class="nav-badge">27</span>
-        </button>
-        <button type="button" class="nav-tab" data-tab="discursivas">
-          <span class="nav-tab-icon">✍️</span>
-          <span>Discursivas, Fontes & Auditoria</span>
-        </button>
-      </nav>
-      <button type="button" class="nav-scroll-btn nav-scroll-right" id="btnNavScrollRight" aria-label="Rolar abas para a direita" title="Rolar abas para a direita">›</button>
-    </div>
-
     <!-- Main Content Container -->
     <main class="main-content">
-      <!-- TAB DIARIO: DIÁRIO DE ESTUDOS -->
-      <section class="tab-pane active" id="tab-diario">
-        <div id="diarioContent"></div>
-      </section>
-
-      <!-- TAB 2: CICLO OAB (30 QUESTÕES/DIA) -->
-      <section class="tab-pane" id="tab-ciclo">
-        <div id="cicloContent"></div>
-      </section>
-
-      <!-- TAB 3: LISTA ÚNICA DE ESTUDOS -->
-      <section class="tab-pane" id="tab-lista">
-        <div id="listaContent"></div>
-      </section>
-
-      <!-- TAB 4: EDITAIS VERTICALIZADOS -->
-      <section class="tab-pane" id="tab-editais">
-        <div id="editaisContent"></div>
-      </section>
-
-      <!-- TAB 5: PROGRESSO POR MATÉRIA -->
-      <section class="tab-pane" id="tab-materias">
-        <div id="materiasContent"></div>
-      </section>
-
-      <!-- TAB 6: DISCURSIVAS, FONTES & AUDITORIA -->
-      <section class="tab-pane" id="tab-discursivas">
-        <div id="discursivasContent"></div>
-      </section>
+      <div id="cicloOabRoot"></div>
     </main>
-  </div>
-
-  <!-- Topic Details & Links Modal -->
-  <div class="modal-backdrop" id="topicModal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-header">
-        <div id="modalHeaderBadges" class="badge-row"></div>
-        <button type="button" class="btn-close" id="btnCloseModal" aria-label="Fechar">✕</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
   </div>
 
   <!-- Toast Notification -->
   <div class="toast-container" id="toastContainer"></div>
-
-  <!-- Floating Hover Popover for Topic Details & Linked Requirements -->
-  <div class="topic-hover-popover" id="topicHoverPopover" hidden></div>
 
   <!-- Auth / Lock Screen Overlay -->
   <div class="auth-overlay" id="authOverlay" hidden>
@@ -154,7 +80,7 @@
       <div class="auth-header">
         <div class="auth-icon">🔐</div>
         <h2 class="auth-title" id="authTitle">Painel de Estudos Protegido</h2>
-        <p class="auth-subtitle" id="authSubtitle">Digite sua senha para desbloquear seu progresso e sincronizar com a nuvem.</p>
+        <p class="auth-subtitle" id="authSubtitle">Acesso restrito ao aluno. Digite sua senha pessoal para desbloquear o painel.</p>
       </div>
 
       <form class="auth-form" id="authForm" onsubmit="handleAuthSubmit(event)">
@@ -186,7 +112,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
-  <script src="data.js?v=20261124e"></script>
-  <script src="app.js?v=20261124e"></script>
+  <script src="data.js?v=20261208"></script>
+  <script src="app.js?v=20261208"></script>
 </body>
 </html>
